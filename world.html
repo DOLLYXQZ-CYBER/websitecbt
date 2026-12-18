@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>World · Lagos Life</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="world">
+    <main>
+      <h1>Lagos map</h1>
+      <p class="sub">
+        Walk with arrow keys or WASD, the buttons, or tap the map. Own a car and
+        you move faster.
+      </p>
+      <div id="map"><div id="me"></div></div>
+      <div class="ctl">
+        <div class="dpad" aria-label="Move">
+          <span></span><button data-d="0,-1" aria-label="Up">▲</button
+          ><span></span> <button data-d="-1,0" aria-label="Left">◀</button
+          ><span></span><button data-d="1,0" aria-label="Right">▶</button>
+          <span></span><button data-d="0,1" aria-label="Down">▼</button
+          ><span></span>
+        </div>
+        <button class="btn y" id="enter" hidden></button>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
