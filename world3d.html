@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lagos Life 3D</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: #83c9e9;
+      }
+      #ui {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 5;
+        color: white;
+      }
+      #ui h2 {
+        margin: 0 0 5px;
+        color: #ffb900;
+      }
+      #ui p {
+        background: #17232ddd;
+        padding: 10px;
+        border-radius: 10px;
+      }
+      #home {
+        position: fixed;
+        right: 15px;
+        top: 15px;
+        z-index: 5;
+      }
+      button {
+        border: 0;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: #ffb900;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      #controls {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 5;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <h2>🌆 Lagos Life</h2>
+      <p>Welcome to Lagos!<br />Use W A S D or arrow keys to walk.</p>
+    </div>
+
+    <button id="home" onclick="location.href = 'index.html'">Exit world</button>
+    <div id="controls">Explore the city 🚶</div>
+
+    <script type="module">
+      import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x87ceeb);
+      scene.fog = new THREE.Fog(0x87ceeb, 65, 150);
+
+      const camera = new THREE.PerspectiveCamera(
+        65,
+        innerWidth / innerHeight,
+        0.1,
+        300,
+      );
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      document.body.appendChild(renderer.domElement);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x61734c, 2));
+
+      const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+      sun.position.set(-30, 50, 30);
+      sun.castShadow = true;
+      scene.add(sun);
+
+      // Ground
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(200, 200),
+        new THREE.MeshStandardMaterial({ color: 0x62a94c }),
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      // Roads
+      function road(x, z, w, d) {
+        const r = new THREE.Mesh(
+          new THREE.BoxGeometry(w, 0.12, d),
+          new THREE.MeshStandardMaterial({ color: 0x343b43 }),
+        );
+        r.position.set(x, 0.06, z);
+        r.receiveShadow = true;
+        scene.add(r);
+      }
+      road(0, 0, 200, 13);
+      road(0, 0, 13, 200);
+
+      // Road markings
+      for (let i = -90; i < 100; i += 12) {
+        const line = new THREE.Mesh(
+          new THREE.BoxGeometry(4, 0.04, 0.25),
+          new THREE.MeshBasicMaterial({ color: 0xffffff }),
+        );
+        line.position.set(i, 0.14, 0);
+        scene.add(line);
+        const line2 = line.clone();
+        line2.position.set(0, 0.14, i);
+        line2.rotation.y = Math.PI / 2;
+        scene.add(line2);
+      }
+
+      // Buildings
+      const buildings = [];
+      const buildingColors = [
+        0xffbd69, 0xf18b78, 0x76bde0, 0xe6d2a5, 0x9acb9a, 0xc49bdf,
+      ];
+
+      function building(x, z, w, d, h, color) {
+        const group = new THREE.Group();
+
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(w, h, d),
+          new THREE.MeshStandardMaterial({ color }),
+        );
+        body.position.y = h / 2;
+        body.castShadow = true;
+        body.receiveShadow = true;
+        group.add(body);
+
+        // Windows
+        for (let y = 2; y < h - 1; y += 2.5) {
+          for (let xx = -w / 2 + 1; xx < w / 2 - 0.5; xx += 2) {
+            const win = new THREE.Mesh(
+              new THREE.BoxGeometry(0.8, 1.1, 0.08),
+              new THREE.MeshStandardMaterial({
+                color: 0x8ce0f5,
+                roughness: 0.25,
+              }),
+            );
+            win.position.set(xx, y, d / 2 + 0.05);
+            group.add(win);
+          }
+        }
+
+        group.position.set(x, 0, z);
+        scene.add(group);
+        buildings.push(group);
+      }
+
+      // City blocks
+      for (let x = -45; x <= 45; x += 25) {
+        for (let z = -45; z <= 45; z += 25) {
+          if (Math.abs(x) < 13 || Math.abs(z) < 13) continue;
+
+          const w = 10 + Math.random() * 5;
+          const d = 10 + Math.random() * 5;
+          const h = 8 + Math.random() * 16;
+          const color =
+            buildingColors[Math.floor(Math.random() * buildingColors.length)];
+          building(x, z, w, d, h, color);
+        }
+      }
+
+      // Palm trees
+      function palm(x, z) {
+        const tree = new THREE.Group();
+
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.35, 0.55, 5, 8),
+          new THREE.MeshStandardMaterial({ color: 0x91613c }),
+        );
+        trunk.position.y = 2.5;
+        tree.add(trunk);
+
+        for (let i = 0; i < 7; i++) {
+          const leaf = new THREE.Mesh(
+            new THREE.ConeGeometry(0.65, 5, 5),
+            new THREE.MeshStandardMaterial({ color: 0x168c43 }),
+          );
+          leaf.position.y = 5;
+          leaf.rotation.z = Math.PI / 2;
+          leaf.rotation.y = (i * Math.PI) / 3.5;
+          tree.add(leaf);
+        }
+
+        tree.position.set(x, 0, z);
+        scene.add(tree);
+      }
+
+      for (let i = 0; i < 35; i++) {
+        const x = (Math.random() - 0.5) * 110;
+        const z = (Math.random() - 0.5) * 110;
+        if (Math.abs(x) < 9 || Math.abs(z) < 9) continue;
+        palm(x, z);
+      }
+
+      // Player character
+      const player = new THREE.Group();
+
+      const skin = new THREE.MeshStandardMaterial({ color: 0x8d5524 });
+      const shirt = new THREE.MeshStandardMaterial({ color: 0xffb900 });
+      const dark = new THREE.MeshStandardMaterial({ color: 0x20232c });
+
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.7, 1.5, 12),
+        shirt,
+      );
+      body.position.y = 1.5;
+      body.castShadow = true;
+      player.add(body);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.48, 16, 16), skin);
+      head.position.y = 2.65;
+      head.castShadow = true;
+      player.add(head);
+
+      const hair = new THREE.Mesh(
+        new THREE.SphereGeometry(0.49, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+        dark,
+      );
+      hair.position.y = 2.82;
+      player.add(hair);
+
+      const legs = [];
+      for (let i = -1; i <= 1; i += 2) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1, 0.35), dark);
+        leg.position.set(i * 0.3, 0.5, 0);
+        player.add(leg);
+        legs.push(leg);
+      }
+
+      scene.add(player);
+      player.position.set(0, 0, 18);
+
+      // Keyboard controls
+      const keys = {};
+      addEventListener("keydown", (e) => (keys[e.key.toLowerCase()] = true));
+      addEventListener("keyup", (e) => (keys[e.key.toLowerCase()] = false));
+
+      let moving = false;
+      let walkTime = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        let dx = 0,
+          dz = 0;
+        if (keys.w || keys.arrowup) dz -= 1;
+        if (keys.s || keys.arrowdown) dz += 1;
+        if (keys.a || keys.arrowleft) dx -= 1;
+        if (keys.d || keys.arrowright) dx += 1;
+
+        moving = dx !== 0 || dz !== 0;
+
+        if (moving) {
+          const length = Math.hypot(dx, dz);
+          dx /= length;
+          dz /= length;
+
+          player.position.x += dx * 0.13;
+          player.position.z += dz * 0.13;
+
+          player.rotation.y = Math.atan2(dx, dz);
+          walkTime += 0.15;
+          legs[0].rotation.x = Math.sin(walkTime) * 0.5;
+          legs[1].rotation.x = -Math.sin(walkTime) * 0.5;
+        } else {
+          legs.forEach((l) => (l.rotation.x = 0));
+        }
+
+        player.position.x = THREE.MathUtils.clamp(player.position.x, -90, 90);
+        player.position.z = THREE.MathUtils.clamp(player.position.z, -90, 90);
+
+        // Follow camera
+        const offset = new THREE.Vector3(0, 8, 12);
+        offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), player.rotation.y);
+        const target = player.position.clone().add(offset);
+
+        camera.position.lerp(target, 0.08);
+        camera.lookAt(
+          player.position.x,
+          player.position.y + 1,
+          player.position.z,
+        );
+
+        renderer.render(scene, camera);
+      }
+
+      camera.position.set(0, 8, 30);
+      animate();
+
+      addEventListener("resize", () => {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(innerWidth, innerHeight);
+      });
+    </script>
+  </body>
+</html>
