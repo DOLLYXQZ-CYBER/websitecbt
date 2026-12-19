@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess · Lagos Life</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="chess">
+    <main>
+      <h1>Chess</h1>
+      <p class="sub">
+        Checkmate the computer to earn 20 diamonds.
+        <a href="play.html">All games</a>
+      </p>
+      <div class="pl-panel">
+        <div
+          id="cboard"
+          class="c-board"
+          role="group"
+          aria-label="Chess board"
+        ></div>
+        <div class="pl-controls">
+          <button id="cnew" class="btn">New game</button>
+          <span id="cstatus" class="pl-status" aria-live="polite"></span>
+        </div>
+        <p class="note">
+          You play white. Tap a piece, then tap a highlighted square. Castling
+          and en passant work. Pawns that reach the end become queens.
+        </p>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
