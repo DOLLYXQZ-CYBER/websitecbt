@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Whot · Lagos Life</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="whot">
+    <main>
+      <h1>Whot</h1>
+      <p class="sub">
+        Empty your hand first to earn 10 diamonds.
+        <a href="play.html">All games</a>
+      </p>
+      <div class="pl-panel">
+        <p id="wbot" class="pl-status"></p>
+        <div class="w-table">
+          <div>
+            <div class="w-lab">Market</div>
+            <button
+              id="wmarket"
+              class="w-card w-back"
+              aria-label="Go to market"
+            >
+              <span id="wdeck"></span>
+            </button>
+          </div>
+          <div>
+            <div class="w-lab">Played</div>
+            <div id="wtop" class="w-card"></div>
+          </div>
+          <div id="wneed" class="pl-status"></div>
+        </div>
+        <div id="wpick" class="pl-controls" hidden></div>
+        <p id="wstatus" class="pl-status" aria-live="polite"></p>
+        <div id="whand" class="w-hand"></div>
+        <div class="pl-controls">
+          <button id="wnew" class="btn">New game</button>
+        </div>
+        <p class="note">
+          1, 8: play again. 2: opponent picks 2. 5: opponent picks 3. 14:
+          opponent picks 1. Whot: choose any shape. No match? Tap the Market.
+        </p>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
