@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10242b" />
+  <meta name="description" content="Collect legendary football player cards in Lagos Life using diamonds." />
+  <title>Legendary Cards · Lagos Life</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="players" data-theme="light">
+  <main class="players-main">
+    <section class="players-hero">
+      <div class="players-hero-copy">
+        <p class="players-kicker">LAGOS LIFE · DIAMOND EXCLUSIVE</p>
+        <h1>Legendary<br><span>Player Cards</span></h1>
+        <p>Build your dream collection. Spend diamonds to unlock football legends and keep every card in your collection.</p>
+        <div class="players-hero-pills"><span>✨ Special editions</span><span>💎 Diamond shop</span><span>🏆 Collect them all</span></div>
+      </div>
+      <div class="players-hero-display" aria-hidden="true">
+        <div class="hero-card hero-card-back">LEGEND</div>
+        <div class="hero-card hero-card-front"><span>99</span><b>LEGEND</b><strong>⚽</strong><small>YOUR COLLECTION</small></div>
+      </div>
+    </section>
+
+    <section class="players-wallet" aria-label="Diamond balance">
+      <div><span class="players-wallet-icon">💎</span><div><small>YOUR DIAMONDS</small><strong id="playerGems">0</strong></div></div>
+      <a href="index.html">← Back to Lagos Life</a>
+    </section>
+
+    <div class="players-section-head players-catalog-head">
+      <div><p class="players-kicker">THE COLLECTION</p><h2>Choose your legends</h2><p>Messi, Ronaldo and Neymar are special 2,000-diamond cards. Other legends cost 1,000 diamonds.</p></div>
+      <span class="players-owned-count" id="ownedCount">0 / 20 collected</span>
+    </div>
+
+    <div class="players-tools"><div id="playerFilters" class="player-filters" aria-label="Filter player cards"></div><div class="player-search"><input id="playerSearch" type="search" placeholder="Search players, clubs..." aria-label="Search players"></div><span id="playerResultCount">20 cards</span></div>
+    <p class="players-message" id="playersMessage" role="status" aria-live="polite">Pick a card to add it to your collection.</p>
+    <section class="players-grid" id="playersGrid" aria-label="Legendary football cards"></section>
+
+    <section class="players-collection-wrap">
+      <div class="players-section-head"><div><p class="players-kicker">YOUR TROPHY CABINET</p><h2>My collection</h2><p>Cards you have unlocked are saved to your Lagos Life account.</p></div></div>
+      <div class="players-collection" id="myPlayers"><p class="players-empty">Your collection is waiting for its first legend.</p></div>
+    </section>
+
+    <p class="players-disclaimer">Fan-made Lagos Life player cards. Not affiliated with or endorsed by the players, clubs, leagues or eFootball. Player photos are credited to their respective photographers on Wikimedia Commons.</p>
+    <footer class="players-credit">Built with care by <strong>Salawu Oluwatobiloba</strong></footer>
+  </main>
+  <script src="app.js"></script>
+  <script src="players.js"></script>
+</body>
+</html>
