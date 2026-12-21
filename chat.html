@@ -1,471 +1,186 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lagos Life | Multiplayer Chat</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagos Life | Chat</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b141a;color:#e9edef}
+header{padding:14px 16px;background:#202c33;display:flex;justify-content:space-between}
+a{color:#25d366;text-decoration:none}
+#notice{padding:10px;background:#332b17;color:#ffe1a0;font-size:13px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1100px;margin:auto}
+aside{background:#111b21;padding:12px;height:85vh;overflow-y:auto}
+main{display:flex;flex-direction:column;height:85vh}
+h4{margin:16px 0 4px;color:#25d366}
+.row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #222d34}
+.row span{flex:1;cursor:pointer;overflow-wrap:anywhere}
+.head{padding:13px;background:#202c33;display:flex;justify-content:space-between}
+#messages{flex:1;overflow-y:auto;padding:14px}
+.msg{width:fit-content;max-width:80%;background:#202c33;padding:8px 12px;border-radius:10px;margin-bottom:8px;overflow-wrap:anywhere}
+.mine{margin-left:auto;background:#005c4b}
+small{display:block;font-size:11px;color:#8fd9c0}
+form{display:flex;gap:8px;padding:8px 0}
+main form{padding:10px}
+input{flex:1;min-width:0;background:#2a3942;border:0;color:#fff;padding:11px;border-radius:20px;font-size:16px}
+button{border:0;background:#25d366;color:#06251a;font-weight:bold;padding:8px 13px;border-radius:20px;cursor:pointer}
+@media(max-width:700px){.layout{grid-template-columns:1fr}aside{height:auto;max-height:45vh}main{height:75vh}}
+</style>
+</head>
+<body>
+<header><b>🌆 Lagos Life Chat</b><a href="index.html">← Game</a></header>
+<div id="notice">Connecting...</div>
+<div class="layout">
+<aside>
+  <div id="me"></div>
+  <form id="addForm"><input id="code" inputmode="numeric" maxlength="6" placeholder="Friend's 6-digit code" required><button>Add</button></form>
+  <h4>Friend requests</h4><div id="requests"></div>
+  <h4>Friends</h4><div id="friends"></div>
+  <h4>Online now</h4><div id="players"></div>
+</aside>
+<main>
+  <div class="head"><b id="title">🌍 Public Lobby</b><button id="lobby">Lobby</button></div>
+  <div id="messages"></div>
+  <form id="sendForm"><input id="text" maxlength="300" placeholder="Message" autocomplete="off" required><button>Send</button></form>
+</main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCHmNDCsIFw0Ohkgfr2Vv6Yw5Z-Us-sDQI",
+  authDomain: "lagoslife-ba148.firebaseapp.com",
+  databaseURL: "https://lagoslife-ba148-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "lagoslife-ba148",
+  storageBucket: "lagoslife-ba148.firebasestorage.app",
+  messagingSenderId: "648157655253",
+  appId: "1:648157655253:web:5c3061f0a0ef721edfb25c"
+};
+const $ = id => document.getElementById(id);
+let db, uid, name, code, chat, friend = null;
+let friends = {}, online = {};
 
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        font-family: Arial, sans-serif;
-        background: #080f1d;
-        color: white;
-        min-height: 100vh;
-      }
-      header {
-        height: 70px;
-        padding: 0 5%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: #101b2d;
-        border-bottom: 1px solid #26344b;
-      }
-      .logo {
-        font-size: 21px;
-        font-weight: bold;
-        color: #42e8a3;
-      }
-      .back {
-        color: white;
-        text-decoration: none;
-        background: #25334a;
-        padding: 10px 16px;
-        border-radius: 10px;
-      }
-      .container {
-        max-width: 1200px;
-        margin: 30px auto;
-        padding: 0 15px;
-      }
-      .heading {
-        margin-bottom: 22px;
-      }
-      .heading h1 {
-        font-size: 30px;
-        margin-bottom: 7px;
-      }
-      .heading p {
-        color: #9eabc0;
-      }
-      .layout {
-        display: grid;
-        grid-template-columns: 270px 1fr;
-        gap: 18px;
-      }
-      .panel,
-      .chat-panel {
-        background: #111e31;
-        border: 1px solid #263750;
-        border-radius: 18px;
-      }
-      .panel {
-        padding: 20px;
-      }
-      .panel h3 {
-        margin-bottom: 17px;
-      }
-      .status {
-        color: #42e8a3;
-        font-size: 13px;
-        margin-bottom: 15px;
-      }
-      .player {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        padding: 12px 0;
-        border-bottom: 1px solid #27364b;
-      }
-      .avatar {
-        width: 39px;
-        height: 39px;
-        border-radius: 50%;
-        background: #263b54;
-        display: grid;
-        place-items: center;
-        font-size: 20px;
-      }
-      .player small {
-        display: block;
-        color: #42e8a3;
-        margin-top: 4px;
-      }
-      .chat-panel {
-        display: flex;
-        flex-direction: column;
-        min-height: 570px;
-        overflow: hidden;
-      }
-      .chat-head {
-        padding: 18px 20px;
-        border-bottom: 1px solid #293951;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-      }
-      .chat-head p {
-        color: #9eabc0;
-        font-size: 13px;
-        margin-top: 5px;
-      }
-      #connection {
-        font-size: 12px;
-        color: #f5c56b;
-      }
-      .messages {
-        flex: 1;
-        height: 390px;
-        overflow-y: auto;
-        padding: 20px;
-      }
-      .message {
-        margin-bottom: 18px;
-        max-width: 85%;
-      }
-      .message.mine {
-        margin-left: auto;
-        text-align: right;
-      }
-      .name {
-        font-size: 12px;
-        color: #42e8a3;
-        margin-bottom: 5px;
-      }
-      .bubble {
-        display: inline-block;
-        background: #20314a;
-        padding: 12px 15px;
-        border-radius: 14px;
-        text-align: left;
-        overflow-wrap: anywhere;
-      }
-      .mine .bubble {
-        background: #087b5a;
-      }
-      .time {
-        font-size: 10px;
-        color: #9eabc0;
-        margin-top: 5px;
-      }
-      .system {
-        text-align: center;
-        color: #9eabc0;
-        font-size: 12px;
-        margin: 15px;
-      }
-      .send {
-        display: flex;
-        gap: 10px;
-        padding: 16px;
-        border-top: 1px solid #293951;
-      }
-      .send input {
-        flex: 1;
-        min-width: 0;
-        background: #0a1526;
-        border: 1px solid #34445d;
-        padding: 14px;
-        color: white;
-        border-radius: 12px;
-        outline: none;
-        font-size: 15px;
-      }
-      .send button {
-        border: 0;
-        background: #19c98b;
-        color: #071a14;
-        font-weight: bold;
-        padding: 0 22px;
-        border-radius: 12px;
-        cursor: pointer;
-      }
-      .send button:disabled {
-        opacity: 0.5;
-      }
-      .notice {
-        color: #9eabc0;
-        font-size: 11px;
-        padding: 0 16px 15px;
-      }
-      .setup {
-        background: #332b17;
-        color: #ffe1a0;
-        padding: 13px;
-        border-radius: 10px;
-        margin-bottom: 15px;
-        font-size: 13px;
-      }
-      @media (max-width: 750px) {
-        .container {
-          margin: 20px auto;
-        }
-        .layout {
-          grid-template-columns: 1fr;
-        }
-        .panel {
-          order: 2;
-        }
-        .chat-panel {
-          order: 1;
-          min-height: 530px;
-        }
-        .messages {
-          height: 350px;
-        }
-        .heading h1 {
-          font-size: 25px;
-        }
-      }
-    </style>
-  </head>
+function fail(e) { $("notice").textContent = "Error: " + (e.code || e.message); $("notice").hidden = false; }
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  n.className = cls || ""; n.textContent = text || "";
+  return n;
+}
+function row(label, buttons, open) {
+  const r = el("div", "row"), s = el("span", "", label);
+  if (open) s.onclick = open;
+  r.append(s);
+  buttons.forEach(([text, action]) => {
+    const b = el("button", "", text); b.onclick = action; r.append(b);
+  });
+  return r;
+}
 
-  <body>
-    <header>
-      <div class="logo">🌆 LAGOS LIFE</div>
-      <a href="index.html" class="back">← Back to Game</a>
-    </header>
+// Show the lobby, or a private chat with one friend
+function openChat(id) {
+  friend = id;
+  if (chat) chat.off();
+  $("messages").replaceChildren();
+  $("title").textContent = id ? "💬 " + friends[id] : "🌍 Public Lobby";
+  const path = id ? "dms/" + [uid, id].sort().join("/") : "messages";
+  chat = db.ref(path).limitToLast(80);
+  chat.on("child_added", snap => {
+    const m = snap.val();
+    const box = el("div", "msg" + (m.uid === uid ? " mine" : ""));
+    const time = new Date(m.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    box.append(el("small", "", m.name), el("div", "", m.text), el("small", "", time));
+    $("messages").append(box);
+    $("messages").scrollTop = $("messages").scrollHeight;
+  }, fail);
+}
 
-    <div class="container">
-      <div class="heading">
-        <h1>💬 City Chat</h1>
-        <p>Meet other players. Chat and make friends.</p>
-      </div>
+function request(to) {
+  if (to === uid) return alert("That's your own code.");
+  if (friends[to]) return alert("You are already friends.");
+  db.ref("requests/" + to + "/" + uid).set(name).then(() => alert("Friend request sent!"), fail);
+}
+function accept(id, theirName) {
+  db.ref().update({
+    ["friends/" + uid + "/" + id]: theirName,
+    ["friends/" + id + "/" + uid]: name,
+    ["requests/" + uid + "/" + id]: null
+  }).catch(fail);
+}
+function unfriend(id) {
+  if (!confirm("Remove " + friends[id] + "?")) return;
+  db.ref().update({ ["friends/" + uid + "/" + id]: null, ["friends/" + id + "/" + uid]: null }).catch(fail);
+}
 
-      <div id="setupNotice" class="setup">Connecting to Lagos Life chat...</div>
+function draw() {
+  $("friends").replaceChildren(...Object.keys(friends).map(id =>
+    row((online[id] ? "🟢 " : "⚪ ") + friends[id], [["✕", () => unfriend(id)]], () => {
+      openChat(id); $("title").scrollIntoView();
+    })));
+  $("players").replaceChildren(...Object.keys(online).filter(id => id !== uid).map(id =>
+    row(online[id].name, friends[id] ? [] : [["Add", () => request(id)]])));
+}
 
-      <div class="layout">
-        <aside class="panel">
-          <h3>👥 Online Players</h3>
-          <div class="status">● Players currently online</div>
-          <div id="players">
-            <p style="color: #9eabc0">Loading players...</p>
-          </div>
-        </aside>
+async function makeCode() {
+  const saved = (await db.ref("users/" + uid).get()).val();
+  if (saved) return saved;
+  let n;
+  try { n = localStorage.getItem("lagosLifeName"); } catch (e) {}
+  n = (n || prompt("Choose your chat name:") || "").trim().slice(0, 20) || "Player";
+  for (let i = 0; i < 5; i++) {
+    const c = String(Math.floor(100000 + Math.random() * 900000));
+    try { await db.ref("codes/" + c).set(uid); } catch (e) { continue; }
+    await db.ref("users/" + uid).set({ name: n, code: c });
+    return { name: n, code: c };
+  }
+  throw new Error("Could not create your code. Check your database rules.");
+}
 
-        <section class="chat-panel">
-          <div class="chat-head">
-            <div>
-              <h3>🌍 Public Lobby</h3>
-              <p>Everyone in Lagos Life can join.</p>
-            </div>
-            <span id="connection">Connecting...</span>
-          </div>
+async function start() {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.database();
+  uid = (await firebase.auth().signInAnonymously()).user.uid;
+  ({ name, code } = await makeCode());
+  $("me").textContent = "You: " + name + " | Your code: " + code;
 
-          <div class="messages" id="messages" aria-live="polite">
-            <div class="system">Welcome to Lagos Life!</div>
-          </div>
+  const mine = db.ref("presence/" + uid);
+  db.ref(".info/connected").on("value", s => {
+    if (s.val()) mine.onDisconnect().remove().then(() => mine.set({ name, online: true })).catch(fail);
+  });
+  db.ref("presence").on("value", s => { online = s.val() || {}; draw(); }, fail);
+  db.ref("friends/" + uid).on("value", s => {
+    friends = s.val() || {};
+    if (friend && !friends[friend]) openChat(null);
+    draw();
+  }, fail);
+  db.ref("requests/" + uid).on("value", s => {
+    $("requests").replaceChildren(...Object.entries(s.val() || {}).map(([id, n]) =>
+      row(n, [["Accept", () => accept(id, n)], ["✕", () => db.ref("requests/" + uid + "/" + id).remove().catch(fail)]])));
+  }, fail);
+  openChat(null);
+  $("notice").hidden = true;
+}
 
-          <form class="send" id="sendForm">
-            <input
-              id="messageInput"
-              maxlength="300"
-              placeholder="Write a message..."
-              autocomplete="off"
-              required
-            />
-            <button id="sendButton" type="submit" disabled>Send</button>
-          </form>
-
-          <div class="notice">
-            Be respectful. Never share your phone number, password, address or
-            other private information.
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <!-- Firebase libraries -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-
-    <script>
-      // 1. REPLACE THESE VALUES WITH YOUR FIREBASE CONFIG
-      const firebaseConfig = {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "YOUR_PROJECT.firebaseapp.com",
-        databaseURL: "YOUR_DATABASE_URL",
-        projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT.appspot.com",
-        messagingSenderId: "YOUR_SENDER_ID",
-        appId: "YOUR_APP_ID",
-      };
-
-      const notice = document.getElementById("setupNotice");
-      const connection = document.getElementById("connection");
-      const messages = document.getElementById("messages");
-      const players = document.getElementById("players");
-      const input = document.getElementById("messageInput");
-      const sendButton = document.getElementById("sendButton");
-
-      let db, currentUser, username;
-      let ready = false;
-
-      function showError(message) {
-        notice.textContent = message;
-        notice.style.display = "block";
-      }
-
-      function makeUsername() {
-        let saved = localStorage.getItem("lagosLifeName");
-        if (!saved) {
-          saved = "Player" + Math.floor(1000 + Math.random() * 9000);
-          localStorage.setItem("lagosLifeName", saved);
-        }
-        return saved;
-      }
-
-      function addSystemMessage(text) {
-        const div = document.createElement("div");
-        div.className = "system";
-        div.textContent = text;
-        messages.appendChild(div);
-        messages.scrollTop = messages.scrollHeight;
-      }
-
-      function displayMessage(data) {
-        const item = data.val();
-        if (!item || typeof item.text !== "string") return;
-
-        const wrap = document.createElement("div");
-        wrap.className =
-          "message" + (item.uid === currentUser.uid ? " mine" : "");
-
-        const name = document.createElement("div");
-        name.className = "name";
-        name.textContent = item.name || "Player";
-
-        const bubble = document.createElement("div");
-        bubble.className = "bubble";
-        bubble.textContent = item.text;
-
-        const time = document.createElement("div");
-        time.className = "time";
-        time.textContent = new Date(item.time || Date.now()).toLocaleTimeString(
-          [],
-          { hour: "2-digit", minute: "2-digit" },
-        );
-
-        wrap.append(name, bubble, time);
-        messages.appendChild(wrap);
-        messages.scrollTop = messages.scrollHeight;
-      }
-
-      async function startChat() {
-        try {
-          if (
-            !firebaseConfig.apiKey.startsWith("AIza") ||
-            firebaseConfig.projectId === "YOUR_PROJECT_ID" ||
-            !firebaseConfig.databaseURL.startsWith("https://")
-          ) {
-            showError(
-              "Firebase setup needed. Add your Firebase configuration first.",
-            );
-            connection.textContent = "Not connected";
-            return;
-          }
-
-          firebase.initializeApp(firebaseConfig);
-          db = firebase.database();
-
-          await firebase.auth().signInAnonymously();
-          currentUser = firebase.auth().currentUser;
-          username = makeUsername();
-
-          const myStatus = db.ref("presence/" + currentUser.uid);
-          const connectedRef = db.ref(".info/connected");
-
-          connectedRef.on("value", async (snapshot) => {
-            if (snapshot.val() === true) {
-              await myStatus.onDisconnect().remove();
-              await myStatus.set({
-                name: username,
-                online: true,
-              });
-            }
-          });
-
-          db.ref("presence").on("value", (snapshot) => {
-            players.innerHTML = "";
-            let count = 0;
-
-            snapshot.forEach((child) => {
-              const person = child.val();
-              if (!person || !person.online) return;
-
-              count++;
-              const row = document.createElement("div");
-              row.className = "player";
-
-              const avatar = document.createElement("div");
-              avatar.className = "avatar";
-              avatar.textContent = "🙂";
-
-              const details = document.createElement("div");
-              const playerName = document.createElement("b");
-              playerName.textContent = person.name || "Player";
-
-              const online = document.createElement("small");
-              online.textContent = "● Online";
-
-              details.append(playerName, online);
-              row.append(avatar, details);
-              players.appendChild(row);
-            });
-
-            if (!count) players.textContent = "No players online yet.";
-          });
-
-          db.ref("messages").limitToLast(80).on("child_added", displayMessage);
-
-          ready = true;
-          sendButton.disabled = false;
-          connection.textContent = "● Connected";
-          connection.style.color = "#42e8a3";
-          notice.style.display = "none";
-
-          addSystemMessage("You joined the public lobby as " + username + ".");
-        } catch (error) {
-          console.error(error);
-          connection.textContent = "Connection failed";
-          showError(
-            "Could not connect. Check your Firebase settings and database rules.",
-          );
-        }
-      }
-
-      document
-        .getElementById("sendForm")
-        .addEventListener("submit", async (event) => {
-          event.preventDefault();
-
-          const text = input.value.trim();
-          if (!ready || !text || text.length > 300) return;
-
-          sendButton.disabled = true;
-          try {
-            await db.ref("messages").push({
-              uid: currentUser.uid,
-              name: username,
-              text: text,
-              time: firebase.database.ServerValue.TIMESTAMP,
-            });
-            input.value = "";
-          } catch (error) {
-            alert("Message not sent. Please try again.");
-          }
-          sendButton.disabled = false;
-          input.focus();
-        });
-
-      startChat();
-    </script>
-  </body>
+$("lobby").onclick = () => { if (chat) openChat(null); };
+$("addForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!name) return;
+  try {
+    const found = (await db.ref("codes/" + $("code").value.trim()).get()).val();
+    if (!found) return alert("No player has that code.");
+    request(found);
+    e.target.reset();
+  } catch (err) { fail(err); }
+};
+$("sendForm").onsubmit = e => {
+  e.preventDefault();
+  const text = $("text").value.trim();
+  if (!chat || !text) return;
+  chat.ref.push({ uid, name, text, time: firebase.database.ServerValue.TIMESTAMP }).catch(fail);
+  $("text").value = "";
+};
+start().catch(fail);
+</script>
+</body>
 </html>
