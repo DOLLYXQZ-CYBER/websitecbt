@@ -26,6 +26,8 @@ main form{padding:10px}
 input{flex:1;min-width:0;background:#2a3942;border:0;color:#fff;padding:11px;border-radius:20px;font-size:16px}
 button{border:0;background:#25d366;color:#06251a;font-weight:bold;padding:8px 13px;border-radius:20px;cursor:pointer}
 @media(max-width:700px){.layout{grid-template-columns:1fr}aside{height:auto;max-height:45vh}main{height:75vh}}
+audio{display:block;max-width:220px}
+#picks label{display:block;padding:5px 0}
 </style>
 </head>
 <body>
@@ -37,12 +39,15 @@ button{border:0;background:#25d366;color:#06251a;font-weight:bold;padding:8px 13
   <form id="addForm"><input id="code" inputmode="numeric" maxlength="6" placeholder="Friend's 6-digit code" required><button>Add</button></form>
   <h4>Friend requests</h4><div id="requests"></div>
   <h4>Friends</h4><div id="friends"></div>
+  <h4>Groups</h4><div id="groups"></div>
+  <form id="groupForm"><input id="groupName" maxlength="20" placeholder="New group name" required><button>Create</button></form>
+  <div id="picks"></div>
   <h4>Online now</h4><div id="players"></div>
 </aside>
 <main>
   <div class="head"><b id="title">🌍 Public Lobby</b><button id="lobby">Lobby</button></div>
   <div id="messages"></div>
-  <form id="sendForm"><input id="text" maxlength="300" placeholder="Message" autocomplete="off" required><button>Send</button></form>
+  <form id="sendForm"><input id="text" maxlength="300" placeholder="Message" autocomplete="off" required><button>Send</button><button type="button" id="mic">🎤</button><button type="button" id="cancel" hidden>✕</button></form>
 </main>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -60,7 +65,7 @@ const firebaseConfig = {
 };
 const $ = id => document.getElementById(id);
 let db, uid, name, code, chat, friend = null;
-let friends = {}, online = {};
+let friends = {}, online = {}, groups = {}, group = null, recorder = null;
 
 function fail(e) { $("notice").textContent = "Error: " + (e.code || e.message); $("notice").hidden = false; }
 function el(tag, cls, text) {
@@ -79,23 +84,33 @@ function row(label, buttons, open) {
 }
 
 // Show the lobby, or a private chat with one friend
-function openChat(id) {
-  friend = id;
+function openChat(id, gid) {
+  friend = id; group = gid || null;
   if (chat) chat.off();
   $("messages").replaceChildren();
-  $("title").textContent = id ? "💬 " + friends[id] : "🌍 Public Lobby";
-  const path = id ? "dms/" + [uid, id].sort().join("/") : "messages";
+  $("title").textContent = gid ? "👥 " + groups[gid] : id ? "💬 " + friends[id] : "🌍 Public Lobby";
+  const path = gid ? "gmsgs/" + gid : id ? "dms/" + [uid, id].sort().join("/") : "messages";
   chat = db.ref(path).limitToLast(80);
   chat.on("child_added", snap => {
     const m = snap.val();
     const box = el("div", "msg" + (m.uid === uid ? " mine" : ""));
     const time = new Date(m.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    box.append(el("small", "", m.name), el("div", "", m.text), el("small", "", time));
+    box.append(el("small", "", m.name), content(m), el("small", "", time));
     $("messages").append(box);
     $("messages").scrollTop = $("messages").scrollHeight;
   }, fail);
 }
 
+function content(m) {
+  if (!String(m.audio || "").startsWith("data:audio/")) return el("div", "", m.text);
+  const a = el("audio");
+  a.controls = true; a.src = m.audio;
+  return a;
+}
+function leave(id) {
+  if (!confirm("Leave " + groups[id] + "?")) return;
+  db.ref().update({ ["groups/" + id + "/members/" + uid]: null, ["userGroups/" + uid + "/" + id]: null }).catch(fail);
+}
 function request(to) {
   if (to === uid) return alert("That's your own code.");
   if (friends[to]) return alert("You are already friends.");
@@ -114,6 +129,17 @@ function unfriend(id) {
 }
 
 function draw() {
+  const ticked = [...document.querySelectorAll("#picks input:checked")].map(i => i.value);
+  $("picks").replaceChildren(...Object.keys(friends).map(id => {
+    const label = el("label"), box = el("input");
+    box.type = "checkbox"; box.value = id; box.checked = ticked.includes(id);
+    label.append(box, " Add " + friends[id]);
+    return label;
+  }));
+  $("groups").replaceChildren(...Object.keys(groups).map(id =>
+    row("👥 " + groups[id], [["Leave", () => leave(id)]], () => {
+      openChat(null, id); $("title").scrollIntoView();
+    })));
   $("friends").replaceChildren(...Object.keys(friends).map(id =>
     row((online[id] ? "🟢 " : "⚪ ") + friends[id], [["✕", () => unfriend(id)]], () => {
       openChat(id); $("title").scrollIntoView();
@@ -158,14 +184,24 @@ async function start() {
     $("requests").replaceChildren(...Object.entries(s.val() || {}).map(([id, n]) =>
       row(n, [["Accept", () => accept(id, n)], ["✕", () => db.ref("requests/" + uid + "/" + id).remove().catch(fail)]])));
   }, fail);
+  db.ref("userGroups/" + uid).on("value", s => {
+    groups = s.val() || {};
+    if (group && !groups[group]) openChat(null);
+    draw();
+  }, fail);
   openChat(null);
   $("notice").hidden = true;
 }
 
-$("lobby").onclick = () => { if (chat) openChat(null); };
+const notReady = () => alert("Chat is not connected yet.\n" + $("notice").textContent);
+$("lobby").onclick = () => {
+  if (!chat) return notReady();
+  openChat(null);
+  $("title").scrollIntoView({ behavior: "smooth" });
+};
 $("addForm").onsubmit = async e => {
   e.preventDefault();
-  if (!name) return;
+  if (!chat) return notReady();
   try {
     const found = (await db.ref("codes/" + $("code").value.trim()).get()).val();
     if (!found) return alert("No player has that code.");
@@ -179,6 +215,53 @@ $("sendForm").onsubmit = e => {
   if (!chat || !text) return;
   chat.ref.push({ uid, name, text, time: firebase.database.ServerValue.TIMESTAMP }).catch(fail);
   $("text").value = "";
+};
+$("groupForm").onsubmit = e => {
+  e.preventDefault();
+  if (!chat) return notReady();
+  const title = $("groupName").value.trim();
+  const ids = [...document.querySelectorAll("#picks input:checked")].map(i => i.value);
+  if (!title || !ids.length) return alert("Type a group name and tick at least one friend.");
+  const gid = db.ref("groups").push().key, members = {}, changes = {};
+  [uid, ...ids].forEach(id => { members[id] = true; changes["userGroups/" + id + "/" + gid] = title; });
+  changes["groups/" + gid] = { name: title, owner: uid, members };
+  db.ref().update(changes).then(() => {
+    e.target.reset();
+    document.querySelectorAll("#picks input").forEach(i => i.checked = false);
+  }, fail);
+};
+
+// Voice notes: tap the mic to record, tap again to send (30 seconds max)
+$("mic").onclick = async () => {
+  if (recorder) return recorder.stop();
+  if (!chat) return notReady();
+  const target = chat.ref;
+  $("mic").disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const parts = [];
+    let cancelled = false;
+    recorder = new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
+    const timer = setTimeout(() => recorder && recorder.stop(), 30000);
+    recorder.ondataavailable = e => parts.push(e.data);
+    recorder.onstop = () => {
+      clearTimeout(timer);
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(parts, { type: recorder.mimeType });
+      recorder = null;
+      $("mic").textContent = "🎤"; $("cancel").hidden = true;
+      if (cancelled) return;
+      const reader = new FileReader();
+      reader.onload = () => target.push({ uid, name, audio: reader.result, time: firebase.database.ServerValue.TIMESTAMP }).catch(fail);
+      reader.readAsDataURL(blob);
+    };
+    $("cancel").onclick = () => { cancelled = true; recorder.stop(); };
+    recorder.start();
+    $("mic").textContent = "⏹ Send"; $("cancel").hidden = false;
+  } catch (err) {
+    alert("Could not record. Allow microphone access and try again.");
+  }
+  $("mic").disabled = false;
 };
 start().catch(fail);
 </script>
