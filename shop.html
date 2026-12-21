@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10242b" />
+  <meta name="description" content="Shop outfits for your Lagos Life avatar." />
+  <title>Clothing Store · Lagos Life</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="shop" data-theme="light">
+  <main class="shop-main shop-redesign">
+    <section class="shop-hero shop-hero-new">
+      <div class="shop-hero-copy">
+        <p class="shop-kicker">LAGOS LIFE FASHION DISTRICT</p>
+        <h1>Dress like the<br><span>city is yours.</span></h1>
+        <p class="sub">Streetwear, smart fits, traditional styles and premium looks. Find your next outfit and make your avatar yours.</p>
+        <div class="shop-hero-tags"><span>✦ 30+ styles</span><span>🛍️ Buy with game cash</span><span>🎨 Wear any time</span></div>
+      </div>
+      <div class="shop-preview shop-preview-new"><div id="shopAvatar" class="shop-avatar"></div><span>YOUR LOOK</span><b id="shopWearing">Current outfit</b></div>
+      <div class="shop-hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <section class="shop-wallet-row">
+      <div class="shop-wallet"><span>💵</span><div><small>YOUR GAME CASH</small><strong id="shopCash">₦0</strong></div></div>
+      <a class="shop-back" href="avatar.html">Customise avatar ↗</a>
+    </section>
+
+    <section class="shop-catalog-head">
+      <div><p class="shop-kicker">THE FASHION FLOOR</p><h2>Find your fit</h2><p>Buy once, wear whenever you want. Your owned outfits stay in your account.</p></div>
+      <div class="shop-search-wrap"><input id="outfitSearch" type="search" placeholder="Search outfits..." aria-label="Search outfits"><span>⌕</span></div>
+    </section>
+    <div class="shop-toolbar"><div id="shopFilters" class="shop-filters" aria-label="Filter clothing"></div><span id="outfitCount" class="shop-count">30 styles</span></div>
+    <p id="shopMessage" class="shop-message" role="status" aria-live="polite">Welcome to the Lagos Life Fashion District.</p>
+    <section id="outfitGrid" class="shop-grid shop-grid-new" aria-label="Available outfits"></section>
+    <footer class="shop-credit">Built with care by <strong>Salawu Oluwatobiloba</strong></footer>
+  </main>
+  <script src="app.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>
