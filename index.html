@@ -3,63 +3,266 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10242b" />
+    <meta
+      name="description"
+      content="Welcome to Lagos Life — build your life, explore the city, own a home, collect cars and play games."
+    />
     <title>Home · Lagos Life</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body data-page="home">
-    <main>
-      <div class="hero">
-        <div class="stage" id="av"></div>
-        <div>
-          <h1 id="nm"></h1>
-          <p class="sub" id="st"></p>
-          <button class="btn y" id="work">Work a shift (+₦250,000)</button>
+  <body data-page="home" data-theme="light">
+    <main class="home-main">
+      <div class="home-toolbar">
+        <span class="home-toolbar-label">Display</span>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-icon" id="themeIcon" aria-hidden="true"
+            >🌙</span
+          >
+          <span id="themeText">Dark mode</span>
+        </button>
+      </div>
+      <section class="home-hero" aria-labelledby="nm">
+        <div class="home-copy">
+          <p class="home-eyebrow">Your city. Your story.</p>
+          <h1 id="nm">Welcome to Lagos Life</h1>
+          <p class="sub" id="st">
+            Your Lagos journey starts here. Build your lifestyle, explore the
+            city and make your next move.
+          </p>
+          <div class="home-actions">
+            <button class="btn y" id="work" type="button">
+              💼 Work a shift · +₦250,000
+            </button>
+            <span class="home-hint">Earn money and build your dream life.</span>
+          </div>
         </div>
+        <div class="home-avatar-wrap" aria-label="Your character">
+          <div class="stage" id="av"></div>
+        </div>
+      </section>
+
+      <section aria-label="Your progress">
+        <div class="home-section">
+          <div>
+            <h2>Your lifestyle</h2>
+            <p>Everything you own, at a glance.</p>
+          </div>
+        </div>
+        <div class="home-stats">
+          <div class="home-stat">
+            <span class="home-stat-icon">💵</span>
+            <div>
+              <strong id="homeMoney">₦3,000,000</strong
+              ><span>Cash balance</span>
+            </div>
+          </div>
+          <div class="home-stat">
+            <span class="home-stat-icon">💎</span>
+            <div><strong id="homeGems">0</strong><span>Diamonds</span></div>
+          </div>
+          <div class="home-stat">
+            <span class="home-stat-icon">🚘</span>
+            <div><strong id="homeCars">0</strong><span>Cars owned</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cityTitle">
+        <div class="home-section">
+          <div>
+            <h2 id="cityTitle">Explore Lagos</h2>
+            <p>Choose where your story goes next.</p>
+          </div>
+        </div>
+        <div class="home-grid">
+          <a class="home-card featured" href="world3d.html"
+            ><div class="home-card-top">
+              <span class="ic">🗺️</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Open World</h3>
+            <p>Walk around your Lagos neighbourhood and discover places.</p></a
+          >
+          <a class="home-card" href="avatar.html"
+            ><div class="home-card-top">
+              <span class="ic">🧑🏾</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>My Avatar</h3>
+            <p>Customise your character, style and appearance.</p></a
+          >
+          <a class="home-card" href="house.html"
+            ><div class="home-card-top">
+              <span class="ic">🏡</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>My House</h3>
+            <p>Find a place to call home in the city.</p></a
+          >
+          <a class="home-card" href="cars.html"
+            ><div class="home-card-top">
+              <span class="ic">🚗</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Garage</h3>
+            <p>Shop for cars and build your collection.</p></a
+          >
+          <a class="home-card" href="taxi.html"
+            ><div class="home-card-top">
+              <span class="ic">🚕</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Taxi Driver</h3>
+            <p>Pick up passengers around Lagos and earn fares.</p></a
+          >
+          <a class="home-card" href="shop.html"
+            ><div class="home-card-top">
+              <span class="ic">👕</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Clothing Store</h3>
+            <p>Buy new outfits and give your avatar a fresh look.</p></a
+          >
+          <a class="home-card" href="player-cards.html"
+            ><div class="home-card-top">
+              <span class="ic">🏆</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Legendary Cards</h3>
+            <p>Unlock football legends with your diamonds.</p>
+            <div class="price">💎 Diamond exclusive</div></a
+          >
+          <a class="home-card" href="chat.html"
+            ><div class="home-card-top">
+              <span class="ic">💬</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>City Lounge</h3>
+            <p>Chat with other Lagos Life characters.</p></a
+          >
+          <a class="home-card" href="play.html"
+            ><div class="home-card-top">
+              <span class="ic">🎮</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Game Centre</h3>
+            <p>Choose a game and earn diamonds when you win.</p></a
+          >
+        </div>
+      </section>
+
+      <section aria-labelledby="gamesTitle">
+        <div class="home-section">
+          <div>
+            <h2 id="gamesTitle">Games & challenges</h2>
+            <p>Take a break and test your skills.</p>
+          </div>
+        </div>
+        <div class="home-grid">
+          <a class="home-card" href="snake.html"
+            ><div class="home-card-top">
+              <span class="ic">🐍</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Snake & Ladder</h3>
+            <p>Race the computer to square 100.</p>
+            <div class="price">🏆 Win 10 💎</div></a
+          >
+          <a class="home-card" href="whot.html"
+            ><div class="home-card-top">
+              <span class="ic">🃏</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Whot</h3>
+            <p>Match shapes and numbers. Empty your hand first.</p>
+            <div class="price">🏆 Win 10 💎</div></a
+          >
+          <a class="home-card" href="ludo.html"
+            ><div class="home-card-top">
+              <span class="ic">🎲</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Ludo</h3>
+            <p>Bring all four tokens home before the computer.</p>
+            <div class="price">🏆 Win 15 💎</div></a
+          >
+          <a class="home-card" href="chess.html"
+            ><div class="home-card-top">
+              <span class="ic">♟️</span><span class="home-card-arrow">↗</span>
+            </div>
+            <h3>Chess</h3>
+            <p>Plan your moves and checkmate the computer.</p>
+            <div class="price">🏆 Win 20 💎</div></a
+          >
+        </div>
+      </section>
+      <div class="home-note">
+        💡 <strong>Tip:</strong> Work shifts to earn cash, buy a home and cars,
+        then explore the city in your own style.
       </div>
-      <h2 style="margin-top: 34px">Where to next?</h2>
-      <div class="grid">
-        <a class="card" href="world3d.html"
-          ><h3>🗺️ World</h3>
-          <p>Walk your avatar around Lagos.</p></a
-        ><a class="card" href="avatar.html"
-          ><h3>🧑🏾 Avatar</h3>
-          <p>Change your name and look.</p></a
-        ><a class="card" href="house.html"
-          ><h3>🏡 House</h3>
-          <p>Move into a place of your own.</p></a
-        ><a class="card" href="cars.html"
-          ><h3>🚗 Garage</h3>
-          <p>Buy a car and beat the traffic.</p></a
-        ><a class="card" href="chat.html"
-          ><h3>💬 Chat</h3>
-          <p>Talk with other Lagosians.</p></a
-        ><a class="card" href="play.html"
-          ><h3>🎲 Play</h3>
-          <p>Play Snake and Ladder and earn diamonds.</p></a
-        >
-        <a class="card" href="snake.html"
-          ><div class="ic">🐍</div>
-          <h3>Snake and Ladder</h3>
-          <p>Race to square 100.</p>
-          <div class="price">Win: 10 💎</div></a
-        ><a class="card" href="whot.html"
-          ><div class="ic">🃏</div>
-          <h3>Whot</h3>
-          <p>Match shapes and numbers. Empty your hand first.</p>
-          <div class="price">Win: 10 💎</div></a
-        ><a class="card" href="ludo.html"
-          ><div class="ic">🎲</div>
-          <h3>Ludo</h3>
-          <p>Bring all 4 tokens home before the computer.</p>
-          <div class="price">Win: 15 💎</div></a
-        ><a class="card" href="chess.html"
-          ><div class="ic">♟️</div>
-          <h3>Chess</h3>
-          <p>Checkmate the computer.</p>
-          <div class="price">Win: 20 💎</div></a
-        >
-      </div>
+      <footer class="home-credit">
+        Built with care by <strong>Salawu Oluwatobiloba</strong>
+      </footer>
     </main>
     <script src="app.js"></script>
+    <script>
+      // Theme switch: remember the player's choice on this device.
+      (function () {
+        var body = document.body;
+        var toggle = document.getElementById("themeToggle");
+        var icon = document.getElementById("themeIcon");
+        var label = document.getElementById("themeText");
+        var saved = localStorage.getItem("lagosLifeTheme");
+        function setTheme(theme) {
+          body.setAttribute("data-theme", theme);
+          var dark = theme === "dark";
+          toggle.setAttribute("aria-pressed", String(dark));
+          toggle.setAttribute(
+            "aria-label",
+            dark ? "Switch to light mode" : "Switch to dark mode",
+          );
+          icon.textContent = dark ? "☀️" : "🌙";
+          label.textContent = dark ? "Light mode" : "Dark mode";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#10242b" : "#eaf5f2");
+        }
+        setTheme(saved === "dark" ? "dark" : "light");
+        toggle.addEventListener("click", function () {
+          var next =
+            body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          localStorage.setItem("lagosLifeTheme", next);
+          setTheme(next);
+        });
+      })();
+
+      // Keep the dashboard counters in sync with the game data saved by app.js.
+      (function () {
+        try {
+          var session = localStorage.getItem("ll_session") || "x";
+          var data = JSON.parse(
+            localStorage.getItem("ll_data_" + session) || "{}",
+          );
+          var money = document.getElementById("homeMoney");
+          var gems = document.getElementById("homeGems");
+          var cars = document.getElementById("homeCars");
+          if (money)
+            money.textContent =
+              "₦" +
+              Number(data.money == null ? 3000000 : data.money).toLocaleString(
+                "en-NG",
+              );
+          if (gems)
+            gems.textContent = Number(data.gems || 0).toLocaleString("en-NG");
+          if (cars) cars.textContent = (data.cars || []).length;
+          var work = document.getElementById("work");
+          if (work)
+            work.addEventListener("click", function () {
+              setTimeout(function () {
+                var d = JSON.parse(
+                  localStorage.getItem("ll_data_" + session) || "{}",
+                );
+                if (money)
+                  money.textContent =
+                    "₦" + Number(d.money || 0).toLocaleString("en-NG");
+              }, 50);
+            });
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>
