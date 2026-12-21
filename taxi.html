@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10242b" />
+  <title>Taxi Driver · Lagos Life</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="taxi" data-theme="light">
+  <main class="taxi-main">
+    <section class="taxi-hero">
+      <div class="taxi-hero-copy">
+        <p class="taxi-kicker">LAGOS LIFE • CITY JOB</p>
+        <h1>Taxi Driver</h1>
+        <p>Pick up passengers, take them across Lagos and collect your fare. Every trip adds to your game balance.</p>
+        <div class="taxi-hero-tags"><span>🚕 City routes</span><span>💵 Earn game cash</span><span>📍 New destinations</span></div>
+      </div>
+      <div class="taxi-hero-art" aria-hidden="true"><span class="taxi-sun"></span><span class="taxi-building b1"></span><span class="taxi-building b2"></span><span class="taxi-building b3"></span><span class="taxi-car">🚕</span></div>
+    </section>
+
+    <section class="taxi-dashboard" aria-label="Driver information">
+      <div class="taxi-stat"><span>💰</span><div><strong id="taxiCash">₦0</strong><small>Current balance</small></div></div>
+      <div class="taxi-stat"><span>🧾</span><div><strong id="tripCount">0</strong><small>Trips completed</small></div></div>
+      <div class="taxi-stat"><span>🚘</span><div><strong id="taxiVehicle">Company taxi</strong><small>Your ride</small></div></div>
+    </section>
+
+    <section class="taxi-workarea">
+      <div class="taxi-route-card">
+        <div class="taxi-section-head"><div><p class="taxi-kicker">YOUR NEXT JOB</p><h2 id="routeTitle">Ready for a passenger?</h2></div><span class="taxi-route-icon" id="routeIcon">🧍🏽</span></div>
+        <div class="taxi-route-line"><div class="taxi-stop"><span class="taxi-dot pickup"></span><div><small>PICK-UP</small><strong id="pickupName">Choose a trip</strong></div></div><div class="taxi-route-connector"></div><div class="taxi-stop"><span class="taxi-dot dropoff"></span><div><small>DROP-OFF</small><strong id="dropoffName">Your destination</strong></div></div></div>
+        <div class="taxi-fare-row"><div><small>TRIP FARE</small><strong id="fareAmount">₦—</strong></div><div><small>ROUTE</small><strong id="routeDistance">—</strong></div></div>
+        <p class="taxi-message" id="taxiMessage" aria-live="polite">Tap “Find passenger” to get your first job.</p>
+        <div class="taxi-actions"><button class="btn y" id="taxiAction" type="button">Find passenger</button><button class="taxi-secondary" id="taxiSkip" type="button">Skip trip</button></div>
+      </div>
+      <aside class="taxi-side-card"><div class="taxi-side-icon">🌆</div><h3>Explore the city</h3><p>Passengers are travelling between popular Lagos neighbourhoods. Complete trips to build your cash balance and keep your Lagos story moving.</p><a href="world.html">Explore open world ↗</a></aside>
+    </section>
+    <footer class="taxi-credit">Built with care by <strong>Salawu Oluwatobiloba</strong></footer>
+  </main>
+  <script src="app.js"></script>
+  <script src="taxi.js"></script>
+</body>
+</html>
