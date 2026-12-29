@@ -4,8 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19052f">
-  <meta name="description" content="Discover businesses, websites and services. Promote your business with TobilobaTech Advert Center.">
-  <title>TobilobaTech Advert Center</title>
+  <meta name="description" content="Discover websites, businesses and services in Nigeria with TobilobaTech Advert Center. Browse categories or enquire about paid business listings and promotions.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="TobilobaTech Advert Center">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TobilobaTech Advert Center">
+  <meta property="og:title" content="TobilobaTech Advert Center | Website &amp; Business Directory">
+  <meta property="og:description" content="Discover websites, businesses and services in Nigeria. Browse categories or enquire about paid business listings and promotions.">
+  <meta property="og:locale" content="en_NG">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TobilobaTech Advert Center | Website &amp; Business Directory">
+  <meta name="twitter:description" content="Discover websites, businesses and services. Browse categories or enquire about paid business promotion.">
+  <link rel="canonical" href="https://tobilobatech.com/">
+  <meta property="og:url" content="https://tobilobatech.com/">
+  <title>TobilobaTech Advert Center | Website &amp; Business Directory</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "TobilobaTech Advert Center",
+    "url": "https://tobilobatech.com/",
+    "description": "Discover websites, businesses and services in Nigeria. Browse categories or enquire about paid business listings and promotions.",
+    "inLanguage": "en-NG"
+  }
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -74,8 +96,12 @@
           <label>Website or social link<input name="link" type="url" placeholder="https://example.com"></label>
           <label>Short description<textarea name="description" required maxlength="240" rows="3" placeholder="Tell visitors what you offer"></textarea></label>
           <label>Contact email<input name="email" type="email" required placeholder="you@example.com"></label>
-          <button class="button full" type="submit">Prepare submission</button>
-          <small class="form-note">This frontend demo saves submissions only in this browser. Online submission will be connected after backend development.</small>
+          <label class="policy-ack">
+            <input type="checkbox" name="policyAcknowledged" required>
+            <span>I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</span>
+          </label>
+          <button class="button full" type="submit">Continue to WhatsApp</button>
+          <small class="form-note">Your details will be placed in a WhatsApp message for you to review and send. Advertising and featured placements are paid services.</small>
         </form>
         <div class="form-message" id="formMessage" role="status"></div>
       </div>
@@ -109,6 +135,7 @@
     <div><b>Explore</b><a href="#categories">Categories</a><a href="#featured">Featured</a><a href="#directory">Directory</a></div>
     <div><b>Business</b><a href="#advertise">Submit a business</a><a href="#packages">Advertising packages</a><a href="https://wa.me/2348136150914">WhatsApp</a></div>
     <div><b>Contact</b><a href="mailto:tobilobasalawu04@gmail.com">Email us</a><a href="https://wa.me/2348136150914">0813 615 0914</a></div>
+    <div><b>Information</b><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
   </div>
   <div class="copyright">© <span id="year"></span> TobilobaTech Advert Center. Third-party names and logos belong to their respective owners.</div>
 </footer>
