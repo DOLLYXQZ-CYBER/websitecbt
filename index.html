@@ -1,280 +1,126 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10242b" />
-    <meta
-      name="description"
-      content="Welcome to Lagos Life — build your life, explore the city, own a home, collect cars and play games."
-    />
-    <title>Home · Lagos Life</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-  </head>
-  <body data-page="home" data-theme="light">
-    <main class="home-main">
-      <div class="home-toolbar">
-        <span class="home-toolbar-label">Display</span>
-        <button
-          class="theme-toggle"
-          id="themeToggle"
-          type="button"
-          aria-label="Switch to dark mode"
-          aria-pressed="false"
-        >
-          <span class="theme-toggle-icon" id="themeIcon" aria-hidden="true"
-            >🌙</span
-          >
-          <span id="themeText">Dark mode</span>
-        </button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19052f">
+  <meta name="description" content="Discover businesses, websites and services. Promote your business with TobilobaTech Advert Center.">
+  <title>TobilobaTech Advert Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="TobilobaTech home">
+    <span class="brand-mark">T</span>
+    <span><b>TobilobaTech</b><small>ADVERT CENTER</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#categories">Categories</a><a href="#featured">Featured</a>
+    <a href="#advertise">Advertise</a><a href="#about">About</a>
+  </nav>
+  <a class="header-cta" href="#advertise">Promote your business</a>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <span class="pill">DISCOVER · CONNECT · GROW</span>
+      <h1>Find what you need.<br><em>Get your business seen.</em></h1>
+      <p>Explore useful websites, trusted services and businesses — all in one place.</p>
+      <form class="hero-search" id="searchForm">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search websites, businesses or services..." aria-label="Search directory">
+        <button type="submit">Search</button>
+      </form>
+      <div class="hero-proof"><span><b id="siteTotal">0</b> listed websites</span><span>Many categories</span><span>Made for discovery</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="categories">
+    <div class="section-title"><div><span class="eyebrow">BROWSE</span><h2>Explore categories</h2><p>Choose a category to find what you're looking for.</p></div></div>
+    <div class="category-chips" id="categoryFilters"></div>
+  </section>
+
+  <section class="section wrap" id="featured">
+    <div class="section-title row-title"><div><span class="eyebrow">HAND-PICKED</span><h2>Featured businesses</h2><p>Promotional placements are clearly labelled.</p></div><span class="section-note">PAID PROMOTION</span></div>
+    <div class="cards featured-grid" id="featuredGrid"></div>
+  </section>
+
+  <section class="section directory-section" id="directory">
+    <div class="wrap">
+      <div class="section-title row-title"><div><span class="eyebrow">DISCOVER MORE</span><h2>Website directory</h2><p>Browse websites and services by category.</p></div><span class="muted" id="resultCount"></span></div>
+      <div class="cards" id="directoryGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No results found. Try another search or category.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="advertise">
+    <div class="advert-panel">
+      <div class="advert-copy">
+        <span class="eyebrow light">FOR BUSINESS OWNERS</span>
+        <h2>Put your business<br>in the spotlight.</h2>
+        <p>Promote your products, services or website to people exploring the directory. Advertising and featured placements are paid services.</p>
+        <ul><li>Business and website listings</li><li>Featured promotional placement</li><li>Social media promotion enquiries</li></ul>
       </div>
-      <section class="home-hero" aria-labelledby="nm">
-        <div class="home-copy">
-          <p class="home-eyebrow">Your city. Your story.</p>
-          <h1 id="nm">Welcome to Lagos Life</h1>
-          <p class="sub" id="st">
-            Your Lagos journey starts here. Build your lifestyle, explore the
-            city and make your next move.
-          </p>
-          <div class="home-actions">
-            <button class="btn y" id="work" type="button">
-              💼 Work a shift · +₦250,000
-            </button>
-            <span class="home-hint">Earn money and build your dream life.</span>
-          </div>
-        </div>
-        <div class="home-avatar-wrap" aria-label="Your character">
-          <div class="stage" id="av"></div>
-        </div>
-      </section>
-
-      <section aria-label="Your progress">
-        <div class="home-section">
-          <div>
-            <h2>Your lifestyle</h2>
-            <p>Everything you own, at a glance.</p>
-          </div>
-        </div>
-        <div class="home-stats">
-          <div class="home-stat">
-            <span class="home-stat-icon">💵</span>
-            <div>
-              <strong id="homeMoney">₦3,000,000</strong
-              ><span>Cash balance</span>
-            </div>
-          </div>
-          <div class="home-stat">
-            <span class="home-stat-icon">💎</span>
-            <div><strong id="homeGems">0</strong><span>Diamonds</span></div>
-          </div>
-          <div class="home-stat">
-            <span class="home-stat-icon">🚘</span>
-            <div><strong id="homeCars">0</strong><span>Cars owned</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="cityTitle">
-        <div class="home-section">
-          <div>
-            <h2 id="cityTitle">Explore Lagos</h2>
-            <p>Choose where your story goes next.</p>
-          </div>
-        </div>
-        <div class="home-grid">
-          <a class="home-card featured" href="world3d.html"
-            ><div class="home-card-top">
-              <span class="ic">🗺️</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Open World</h3>
-            <p>Walk around your Lagos neighbourhood and discover places.</p></a
-          >
-          <a class="home-card" href="avatar.html"
-            ><div class="home-card-top">
-              <span class="ic">🧑🏾</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>My Avatar</h3>
-            <p>Customise your character, style and appearance.</p></a
-          >
-          <a class="home-card" href="house.html"
-            ><div class="home-card-top">
-              <span class="ic">🏡</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>My House</h3>
-            <p>Find a place to call home in the city.</p></a
-          >
-          <a class="home-card" href="cars.html"
-            ><div class="home-card-top">
-              <span class="ic">🚗</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Garage</h3>
-            <p>Shop for cars and build your collection.</p></a
-          >
-          <a class="home-card" href="taxi.html"
-            ><div class="home-card-top">
-              <span class="ic">🚕</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Taxi Driver</h3>
-            <p>Pick up passengers around Lagos and earn fares.</p></a
-          >
-          <a class="home-card" href="shop.html"
-            ><div class="home-card-top">
-              <span class="ic">👕</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Clothing Store</h3>
-            <p>Buy new outfits and give your avatar a fresh look.</p></a
-          >
-          <a class="home-card" href="player-cards.html"
-            ><div class="home-card-top">
-              <span class="ic">🏆</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Legendary Cards</h3>
-            <p>Unlock football legends with your diamonds.</p>
-            <div class="price">💎 Diamond exclusive</div></a
-          >
-          <a class="home-card" href="chat.html"
-            ><div class="home-card-top">
-              <span class="ic">💬</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>City Lounge</h3>
-            <p>Chat with other Lagos Life characters.</p></a
-          >
-          <a class="home-card" href="play.html"
-            ><div class="home-card-top">
-              <span class="ic">🎮</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Game Centre</h3>
-            <p>Choose a game and earn diamonds when you win.</p></a
-          >
-        </div>
-      </section>
-
-      <section aria-labelledby="gamesTitle">
-        <div class="home-section">
-          <div>
-            <h2 id="gamesTitle">Games & challenges</h2>
-            <p>Take a break and test your skills.</p>
-          </div>
-        </div>
-        <div class="home-grid">
-          <a class="home-card" href="snake.html"
-            ><div class="home-card-top">
-              <span class="ic">🐍</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Snake & Ladder</h3>
-            <p>Race the computer to square 100.</p>
-            <div class="price">🏆 Win 10 💎</div></a
-          >
-          <a class="home-card" href="whot.html"
-            ><div class="home-card-top">
-              <span class="ic">🃏</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Whot</h3>
-            <p>Match shapes and numbers. Empty your hand first.</p>
-            <div class="price">🏆 Win 10 💎</div></a
-          >
-          <a class="home-card" href="ludo.html"
-            ><div class="home-card-top">
-              <span class="ic">🎲</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Ludo</h3>
-            <p>Bring all four tokens home before the computer.</p>
-            <div class="price">🏆 Win 15 💎</div></a
-          >
-          <a class="home-card" href="chess.html"
-            ><div class="home-card-top">
-              <span class="ic">♟️</span><span class="home-card-arrow">↗</span>
-            </div>
-            <h3>Chess</h3>
-            <p>Plan your moves and checkmate the computer.</p>
-            <div class="price">🏆 Win 20 💎</div></a
-          >
-        </div>
-      </section>
-      <div class="home-note">
-        💡 <strong>Tip:</strong> Work shifts to earn cash, buy a home and cars,
-        then explore the city in your own style.
+      <div class="advert-form-card">
+        <span class="section-note">PAID ADVERTISING</span>
+        <h3>Submit your business</h3>
+        <p class="muted">Send your details for review. Submission does not mean automatic publication.</p>
+        <form id="businessForm">
+          <label>Business name<input name="businessName" required maxlength="70" placeholder="Your business name"></label>
+          <label>Category<select name="category" required><option value="">Choose a category</option><option>Shopping</option><option>Technology</option><option>Fashion</option><option>Food</option><option>Education</option><option>Entertainment</option><option>Travel</option><option>Professional services</option><option>Other</option></select></label>
+          <label>Website or social link<input name="link" type="url" placeholder="https://example.com"></label>
+          <label>Short description<textarea name="description" required maxlength="240" rows="3" placeholder="Tell visitors what you offer"></textarea></label>
+          <label>Contact email<input name="email" type="email" required placeholder="you@example.com"></label>
+          <button class="button full" type="submit">Prepare submission</button>
+          <small class="form-note">This frontend demo saves submissions only in this browser. Online submission will be connected after backend development.</small>
+        </form>
+        <div class="form-message" id="formMessage" role="status"></div>
       </div>
-      <footer class="home-credit">
-        Built with care by <strong>Salawu Oluwatobiloba</strong>
-      </footer>
-    </main>
-    
-    <script>
-      // Theme switch: remember the player's choice on this device.
-      (function () {
-        var body = document.body;
-        var toggle = document.getElementById("themeToggle");
-        var icon = document.getElementById("themeIcon");
-        var label = document.getElementById("themeText");
-        var saved = localStorage.getItem("lagosLifeTheme");
-        function setTheme(theme) {
-          body.setAttribute("data-theme", theme);
-          var dark = theme === "dark";
-          toggle.setAttribute("aria-pressed", String(dark));
-          toggle.setAttribute(
-            "aria-label",
-            dark ? "Switch to light mode" : "Switch to dark mode",
-          );
-          icon.textContent = dark ? "☀️" : "🌙";
-          label.textContent = dark ? "Light mode" : "Dark mode";
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", dark ? "#10242b" : "#eaf5f2");
-        }
-        setTheme(saved === "dark" ? "dark" : "light");
-        toggle.addEventListener("click", function () {
-          var next =
-            body.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          localStorage.setItem("lagosLifeTheme", next);
-          setTheme(next);
-        });
-      })();
+    </div>
+  </section>
 
-      // Keep the dashboard counters in sync with the game data saved by app.js.
-      (function () {
-        try {
-          var session = localStorage.getItem("ll_session") || "x";
-          var data = JSON.parse(
-            localStorage.getItem("ll_data_" + session) || "{}",
-          );
-          var money = document.getElementById("homeMoney");
-          var gems = document.getElementById("homeGems");
-          var cars = document.getElementById("homeCars");
-          if (money)
-            money.textContent =
-              "₦" +
-              Number(data.money == null ? 3000000 : data.money).toLocaleString(
-                "en-NG",
-              );
-          if (gems)
-            gems.textContent = Number(data.gems || 0).toLocaleString("en-NG");
-          if (cars) cars.textContent = (data.cars || []).length;
-          var work = document.getElementById("work");
-          if (work)
-            work.addEventListener("click", function () {
-              setTimeout(function () {
-                var d = JSON.parse(
-                  localStorage.getItem("ll_data_" + session) || "{}",
-                );
-                if (money)
-                  money.textContent =
-                    "₦" + Number(d.money || 0).toLocaleString("en-NG");
-              }, 50);
-            });
-        } catch (e) {}
-      })();
-    </script>
-    <script src="app.js"></script>
-<script src="vehicles.js"></script>
-<script src="houses.js"></script>
-<script src="snow.js"></script>
-<script src="avatar-live.js"></script>
-<script src="share-card.js"></script>
-    <script src="rewards.js"></script>
-  </body>
-</html>
-  </body>
+  <section class="section wrap" id="packages">
+    <div class="section-title"><span class="eyebrow">PROMOTION OPTIONS</span><h2>Advertising packages</h2><p>Ask for a quote. Final prices and campaign duration are agreed directly.</p></div>
+    <div class="package-grid">
+      <article class="package"><span class="package-tag">BASIC</span><h3>Standard listing</h3><p>A business listing in its relevant directory category.</p><a class="text-link" href="https://wa.me/2348136150914?text=Hello%2C%20I%20want%20to%20ask%20about%20a%20standard%20listing.">Request a quote →</a></article>
+      <article class="package package-popular"><span class="package-tag">POPULAR</span><h3>Featured placement</h3><p>Prominent placement in the featured businesses section.</p><a class="text-link" href="https://wa.me/2348136150914?text=Hello%2C%20I%20want%20to%20ask%20about%20featured%20placement.">Request a quote →</a></article>
+      <article class="package"><span class="package-tag">CUSTOM</span><h3>Custom promotion</h3><p>Discuss a promotion plan that suits your business goals.</p><a class="text-link" href="https://wa.me/2348136150914?text=Hello%2C%20I%20want%20to%20discuss%20custom%20promotion.">Discuss a campaign →</a></article>
+    </div>
+  </section>
+
+  <section class="section directory-section" id="latest">
+    <div class="wrap">
+      <div class="section-title"><span class="eyebrow">FRESH DISCOVERIES</span><h2>Recently added</h2><p>New directory entries added to this demo.</p></div>
+      <div class="cards" id="recentGrid"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="about">
+    <div class="about-box"><span class="eyebrow">ABOUT TOBILOBATECH</span><h2>Discovery made simpler.</h2><p>TobilobaTech Advert Center brings useful websites, businesses and services together in an easy-to-browse directory. We also offer paid promotional opportunities for businesses that want more visibility.</p><a class="button" href="mailto:tobilobasalawu04@gmail.com">Contact the team</a></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-top">
+    <div class="brand footer-brand"><span class="brand-mark">T</span><span><b>TobilobaTech</b><small>ADVERT CENTER</small></span></div>
+    <div><b>Explore</b><a href="#categories">Categories</a><a href="#featured">Featured</a><a href="#directory">Directory</a></div>
+    <div><b>Business</b><a href="#advertise">Submit a business</a><a href="#packages">Advertising packages</a><a href="https://wa.me/2348136150914">WhatsApp</a></div>
+    <div><b>Contact</b><a href="mailto:tobilobasalawu04@gmail.com">Email us</a><a href="https://wa.me/2348136150914">0813 615 0914</a></div>
+  </div>
+  <div class="copyright">© <span id="year"></span> TobilobaTech Advert Center. Third-party names and logos belong to their respective owners.</div>
+</footer>
+
+<button class="assistant-launcher" id="assistantOpen" aria-expanded="false">✦ Advert assistant</button>
+<section class="assistant" id="assistant" hidden aria-label="Advert assistant">
+  <div class="assistant-head"><div class="assistant-avatar">T</div><div><b>TobilobaTech Assistant</b><small>Directory help</small></div><button id="assistantClose" aria-label="Close assistant">×</button></div>
+  <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+  <div class="assistant-quick" id="assistantQuick"></div>
+  <form class="assistant-compose" id="assistantForm"><input id="assistantInput" placeholder="Ask about adverts..." aria-label="Your message"><button aria-label="Send message">➤</button></form>
+</section>
+<script src="app.js"></script>
+<script src="bot.js"></script>
+</body>
 </html>
